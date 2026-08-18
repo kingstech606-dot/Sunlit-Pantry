@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Favorites — Sunlit Pantry</title>
+  <meta name="theme-color" content="#F3C969">
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+  <link rel="apple-touch-icon" href="favicon.jpg">
+  <meta name="description" content="Browse your saved and favorited recipes on Sunlit Pantry.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ambient Mesh Background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-blob blob-butter"></div>
+    <div class="mesh-blob blob-sage"></div>
+    <div class="mesh-blob blob-tomato"></div>
+  </div>
+
+  <!-- Shared Header Navigation -->
+  <div id="nav-placeholder"></div>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 style="display:flex; align-items:center; gap:0.6rem;">
+          <svg class="svg-icon svg-icon-tomato" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>My Favorites</span>
+        </h1>
+        <p>Recipes you've saved from the pantry.</p>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="favorites-loading" class="empty-state glass">
+      <div class="empty-state-icon" style="color:var(--tomato);">
+        <svg class="svg-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <h3>Opening your collection…</h3>
+      <p class="text-muted">Fetching your saved recipes.</p>
+    </div>
+
+    <!-- Empty State -->
+    <div id="favorites-empty" class="empty-state glass" style="display: none;">
+      <div class="empty-state-icon" style="color:var(--charcoal-light);">
+        <svg class="svg-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3z" fill="currentColor" fill-opacity="0.2"/><path d="M6 7h12l1 4c.5 2 0 4-1 6l-1 4H8l-1-4c-1-2-1.5-4-1-6l1-4z"/><path d="M12 11c-1 1-1 2-1 3a2 2 0 0 0 4 0c0-1 0-2-1-3l-2-2z" fill="currentColor"/></svg>
+      </div>
+      <h2>Your Pantry Shelf is Empty</h2>
+      <p>You haven't favorited any recipes yet. Browse the pantry and tap the heart icon on any recipe to save it here.</p>
+      <a href="index.html" class="btn btn-primary btn-lg">Browse Recipes</a>
+    </div>
+
+    <!-- Favorites Grid -->
+    <div id="favorites-grid" class="favorites-grid" style="display: none;">
+      <!-- Populated by favorites.js -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 <strong>Sunlit Pantry</strong> • Warm light through glass jars on a kitchen shelf.</p>
+  </footer>
+
+  <script type="module" src="js/favorites.js"></script>
+</body>
+</html>

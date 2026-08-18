@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner — Sunlit Pantry</title>
+  <meta name="theme-color" content="#F3C969">
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+  <link rel="apple-touch-icon" href="favicon.jpg">
+  <meta name="description" content="Plan your meals for the week and generate a shopping list automatically with Sunlit Pantry.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-blob blob-butter"></div>
+    <div class="mesh-blob blob-sage"></div>
+    <div class="mesh-blob blob-tomato"></div>
+  </div>
+
+  <div id="nav-placeholder"></div>
+
+  <main class="page-container">
+
+    <!-- Page header -->
+    <div class="page-header">
+      <div>
+        <h1 style="display:flex; align-items:center; gap:0.6rem;">
+          <svg class="svg-icon svg-icon-tomato" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Meal Planner</span>
+        </h1>
+        <p>Schedule recipes for the week ahead and get a shopping list automatically.</p>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="planner-loading" class="empty-state glass">
+      <div class="empty-state-icon" style="color:var(--tomato);">
+        <svg class="svg-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3z" fill="currentColor" fill-opacity="0.2"/><path d="M6 7h12l1 4c.5 2 0 4-1 6l-1 4H8l-1-4c-1-2-1.5-4-1-6l1-4z"/><path d="M12 11c-1 1-1 2-1 3a2 2 0 0 0 4 0c0-1 0-2-1-3l-2-2z" fill="currentColor"/></svg>
+      </div>
+      <h3>Loading your plan…</h3>
+      <p class="text-muted">Gathering your scheduled meals from the pantry.</p>
+    </div>
+
+    <!-- Main planner (hidden until loaded) -->
+    <div id="planner-content" style="display:none;">
+
+      <!-- Week navigation bar -->
+      <div class="glass planner-week-nav" id="planner-week-nav">
+        <button id="btn-prev-week" class="btn btn-glass btn-sm" type="button">← Prev Week</button>
+        <h2 id="planner-week-label" class="planner-week-label"></h2>
+        <button id="btn-next-week" class="btn btn-glass btn-sm" type="button">Next Week →</button>
+      </div>
+
+      <!-- 7-day grid -->
+      <div class="planner-week-grid" id="planner-week-grid">
+        <!-- Populated by meal-planner.js -->
+      </div>
+
+      <!-- Empty state for the week -->
+      <div id="planner-week-empty" class="glass planner-empty-week" style="display:none;">
+        <div style="color:var(--charcoal-light);">
+          <svg class="svg-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3z" fill="currentColor" fill-opacity="0.2"/><path d="M6 7h12l1 4c.5 2 0 4-1 6l-1 4H8l-1-4c-1-2-1.5-4-1-6l1-4z"/><path d="M12 11c-1 1-1 2-1 3a2 2 0 0 0 4 0c0-1 0-2-1-3l-2-2z" fill="currentColor"/></svg>
+        </div>
+        <h3>Nothing planned for this week yet</h3>
+        <p class="text-muted">Use the <strong>Add</strong> button on any day card above to schedule a recipe.</p>
+      </div>
+
+      <!-- Shopping list panel -->
+      <div id="shopping-list-panel" class="glass planner-shopping-panel" style="display:none;">
+        <div class="planner-shopping-header">
+          <h2 style="display:flex; align-items:center; gap:0.6rem;">
+            <svg class="svg-icon svg-icon-tomato" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span>Shopping List for this Week</span>
+          </h2>
+          <p class="text-muted" style="font-size:0.9rem; margin-top:0.25rem;">Grouped by recipe · check off as you shop</p>
+        </div>
+        <div id="shopping-list-body">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 <strong>Sunlit Pantry</strong> • Warm light through glass jars on a kitchen shelf.</p>
+  </footer>
+
+  <script type="module" src="js/meal-planner.js"></script>
+</body>
+</html>

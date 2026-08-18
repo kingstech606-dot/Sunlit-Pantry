@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In & Join — Sunlit Pantry</title>
+  <meta name="theme-color" content="#F3C969">
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+  <link rel="apple-touch-icon" href="favicon.jpg">
+  <meta name="description" content="Sign in or join Sunlit Pantry to share and save your favorite kitchen recipes.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ambient Mesh Background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-blob blob-butter"></div>
+    <div class="mesh-blob blob-sage"></div>
+    <div class="mesh-blob blob-tomato"></div>
+  </div>
+
+  <!-- Shared Header Navigation -->
+  <div id="nav-placeholder"></div>
+
+  <main class="auth-wrapper">
+    <div class="glass auth-card">
+      <!-- Mode Tabs -->
+      <div class="auth-tabs" role="tablist">
+        <button id="tab-signin" class="auth-tab-btn active" role="tab" aria-selected="true" type="button">
+          Sign In
+        </button>
+        <button id="tab-signup" class="auth-tab-btn" role="tab" aria-selected="false" type="button">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Feedback Alert Box -->
+      <div id="auth-alert" class="alert" style="display: none;" role="alert"></div>
+
+      <!-- Sign In Form -->
+      <form id="form-signin" novalidate>
+        <div class="form-group">
+          <label for="signin-email" class="form-label">Email Address</label>
+          <input 
+            type="email" 
+            id="signin-email" 
+            class="form-input" 
+            placeholder="chef@sunlitpantry.com" 
+            required 
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="signin-password" class="form-label">Password</label>
+          <input 
+            type="password" 
+            id="signin-password" 
+            class="form-input" 
+            placeholder="••••••••" 
+            required 
+            autocomplete="current-password"
+          >
+        </div>
+
+        <button type="submit" id="btn-submit-signin" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 0.5rem;">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="form-signup" style="display: none;" novalidate>
+        <div class="form-group">
+          <label for="signup-username" class="form-label">Chef / Username</label>
+          <input 
+            type="text" 
+            id="signup-username" 
+            class="form-input" 
+            placeholder="e.g. olive_gardener" 
+            required 
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="signup-email" class="form-label">Email Address</label>
+          <input 
+            type="email" 
+            id="signup-email" 
+            class="form-input" 
+            placeholder="chef@sunlitpantry.com" 
+            required 
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password" class="form-label">Password (min. 6 characters)</label>
+          <input 
+            type="password" 
+            id="signup-password" 
+            class="form-input" 
+            placeholder="••••••••" 
+            minlength="6"
+            required 
+            autocomplete="new-password"
+          >
+        </div>
+
+        <button type="submit" id="btn-submit-signup" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 0.5rem;">
+          Join the Pantry
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 <strong>Sunlit Pantry</strong> • Warm light through glass jars on a kitchen shelf.</p>
+  </footer>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

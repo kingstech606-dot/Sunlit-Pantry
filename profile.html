@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Profile — Sunlit Pantry</title>
+  <meta name="theme-color" content="#F3C969">
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+  <link rel="apple-touch-icon" href="favicon.jpg">
+  <meta name="description" content="View a chef's public profile on Sunlit Pantry — their recipes, followers, and bio.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ambient Mesh Background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-blob blob-butter"></div>
+    <div class="mesh-blob blob-sage"></div>
+    <div class="mesh-blob blob-tomato"></div>
+  </div>
+
+  <!-- Shared Header Navigation -->
+  <div id="nav-placeholder"></div>
+
+  <main class="page-container">
+    <!-- Loading -->
+    <div id="profile-loading" class="empty-state glass">
+      <div class="empty-state-icon" style="color:var(--tomato);">
+        <svg class="svg-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3z" fill="currentColor" fill-opacity="0.2"/><path d="M6 7h12l1 4c.5 2 0 4-1 6l-1 4H8l-1-4c-1-2-1.5-4-1-6l1-4z"/><path d="M12 11c-1 1-1 2-1 3a2 2 0 0 0 4 0c0-1 0-2-1-3l-2-2z" fill="currentColor"/></svg>
+      </div>
+      <h3>Loading profile…</h3>
+      <p class="text-muted">Gathering the chef's details from the pantry.</p>
+    </div>
+
+    <!-- Error -->
+    <div id="profile-error" class="empty-state glass" style="display: none;">
+      <div class="empty-state-icon" style="color:var(--tomato);">
+        <svg class="svg-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <h2>Profile Not Found</h2>
+      <p>This chef's profile doesn't exist or the link is invalid.</p>
+      <a href="index.html" class="btn btn-primary">← Back to Browse</a>
+    </div>
+
+    <!-- Profile Layout -->
+    <div id="profile-content" class="profile-layout" style="display: none;">
+
+      <!-- Sidebar: Avatar, stats, bio, follow/edit -->
+      <aside class="glass profile-sidebar" id="profile-sidebar">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar-circle" id="profile-avatar-circle">
+            <!-- filled by JS -->
+          </div>
+          <h1 class="profile-username" id="profile-username"></h1>
+          <p class="profile-bio" id="profile-bio" style="display:none;"></p>
+        </div>
+
+        <!-- Stats row -->
+        <div class="profile-stats-row">
+          <div class="profile-stat">
+            <span class="profile-stat-value" id="stat-recipes">0</span>
+            <span class="profile-stat-label">Recipes</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-value" id="stat-followers">0</span>
+            <span class="profile-stat-label">Followers</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-value" id="stat-following">0</span>
+            <span class="profile-stat-label">Following</span>
+          </div>
+        </div>
+
+        <!-- Follow button (shown to logged-in non-owners) -->
+        <div id="follow-wrap" style="display:none; text-align:center;">
+          <button id="btn-follow" class="btn-follow" type="button">Follow</button>
+        </div>
+
+        <!-- Edit profile form (shown only to owner) -->
+        <div id="edit-profile-wrap" style="display:none;">
+          <h4 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--charcoal-light); margin-bottom:0.85rem;">Edit Profile</h4>
+          <form id="edit-profile-form" class="profile-edit-form" novalidate>
+            <div class="form-group" style="margin-bottom:0.75rem;">
+              <label for="edit-bio" class="form-label" style="font-size:0.8rem;">Bio</label>
+              <textarea id="edit-bio" class="form-textarea" rows="3" placeholder="Tell the pantry who you are…" style="font-size:0.9rem;"></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:0.75rem;">
+              <label for="edit-avatar-url" class="form-label" style="font-size:0.8rem;">Avatar URL</label>
+              <input type="url" id="edit-avatar-url" class="form-input" placeholder="https://…" style="font-size:0.9rem;">
+            </div>
+            <div id="edit-profile-alert" style="display:none;"></div>
+            <button type="submit" id="btn-save-profile" class="btn btn-primary btn-sm" style="width:100%;">Save Changes</button>
+          </form>
+        </div>
+      </aside>
+
+      <!-- Main: Recipes grid -->
+      <div class="profile-main-panel" id="profile-main-panel">
+        <div class="profile-recipes-header">
+          <h2 id="profile-recipes-heading" style="font-size:1.5rem; margin:0;">Recipes</h2>
+        </div>
+
+        <!-- Loading recipes -->
+        <div id="profile-recipes-loading" style="color:var(--charcoal-light); font-size:0.95rem;">Loading recipes…</div>
+
+        <!-- Empty -->
+        <div id="profile-recipes-empty" class="glass" style="display:none; padding:2.5rem; text-align:center;">
+          <p style="font-size:1.05rem; color:var(--charcoal-muted);">This chef hasn't shared any recipes yet.</p>
+          <a href="index.html" class="btn btn-glass btn-sm" style="margin-top:1rem;">Browse the Pantry</a>
+        </div>
+
+        <!-- Grid -->
+        <div id="profile-recipes-grid" class="recipes-grid" style="display:none;">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 <strong>Sunlit Pantry</strong> • Warm light through glass jars on a kitchen shelf.</p>
+  </footer>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

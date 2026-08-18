@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share a Recipe — Sunlit Pantry</title>
+  <meta name="theme-color" content="#F3C969">
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+  <link rel="apple-touch-icon" href="favicon.jpg">
+  <meta name="description" content="Create or update a culinary recipe on Sunlit Pantry with custom ingredients and cooking steps.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ambient Mesh Background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-blob blob-butter"></div>
+    <div class="mesh-blob blob-sage"></div>
+    <div class="mesh-blob blob-tomato"></div>
+  </div>
+
+  <!-- Shared Header Navigation -->
+  <div id="nav-placeholder"></div>
+
+  <main class="page-container">
+    <div class="glass form-panel">
+      <div style="margin-bottom: 2rem;">
+        <h1 id="form-heading" style="font-size: 2.25rem;">Share a New Recipe</h1>
+        <p class="text-charcoal-muted">Record ingredients, precise measurements, and step-by-step instructions.</p>
+      </div>
+
+      <!-- Feedback Alert -->
+      <div id="form-alert" class="alert" style="display: none;" role="alert"></div>
+
+      <form id="recipe-form" novalidate>
+        <!-- Basic Info Section -->
+        <div class="form-group">
+          <label for="recipe-title-input" class="form-label">Recipe Title *</label>
+          <input 
+            type="text" 
+            id="recipe-title-input" 
+            class="form-input" 
+            placeholder="e.g. Grandma's Sun-Dried Tomato Focaccia" 
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="recipe-desc-input" class="form-label">Description / Story</label>
+          <textarea 
+            id="recipe-desc-input" 
+            class="form-textarea" 
+            placeholder="Tell us about the origins of this dish, aroma, or what makes it special..."
+            rows="3"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="recipe-category-input" class="form-label">Category</label>
+            <select id="recipe-category-input" class="form-select">
+              <option value="">Select Category</option>
+              <option value="Breakfast">Breakfast & Brunch</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Dessert">Dessert</option>
+              <option value="Bakery">Bakery & Breads</option>
+              <option value="Beverage">Beverage</option>
+              <option value="Snack">Snack & Appetizer</option>
+              <option value="Soup & Salad">Soup & Salad</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="recipe-cuisine-input" class="form-label">Cuisine</label>
+            <input 
+              type="text" 
+              id="recipe-cuisine-input" 
+              class="form-input" 
+              placeholder="e.g. Mediterranean, Italian, Japanese"
+            >
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="recipe-difficulty-input" class="form-label">Difficulty</label>
+            <select id="recipe-difficulty-input" class="form-select">
+              <option value="Easy">Easy</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="recipe-cooktime-input" class="form-label">Cook Time (Minutes)</label>
+            <input 
+              type="number" 
+              id="recipe-cooktime-input" 
+              class="form-input" 
+              placeholder="45" 
+              min="1"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="recipe-servings-input" class="form-label">Servings</label>
+            <input 
+              type="number" 
+              id="recipe-servings-input" 
+              class="form-input" 
+              placeholder="4" 
+              min="1"
+            >
+          </div>
+        </div>
+
+        <!-- Image URL -->
+        <div class="form-group">
+          <label for="recipe-image-input" class="form-label">Image URL</label>
+          <input 
+            type="url" 
+            id="recipe-image-input" 
+            class="form-input" 
+            placeholder="https://images.unsplash.com/photo-..."
+          >
+          <div id="image-preview-container" class="image-preview-box" style="display: none;">
+            <img id="image-preview-img" src="" alt="Recipe visual preview">
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid rgba(74, 51, 69, 0.1); margin: 2rem 0;">
+
+        <!-- Ingredients Dynamic Section -->
+        <div style="margin-bottom: 2.25rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div>
+              <h3 style="font-size: 1.35rem;">Ingredients</h3>
+              <p class="text-muted">List items with quantities (e.g. "2 cups unbleached flour").</p>
+            </div>
+            <button type="button" id="btn-add-ingredient" class="btn btn-glass btn-sm">
+              + Add Ingredient
+            </button>
+          </div>
+
+          <div id="ingredients-container" class="dynamic-list-container">
+            <!-- Dynamic Rows -->
+          </div>
+        </div>
+
+        <!-- Steps Dynamic Section -->
+        <div style="margin-bottom: 2.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div>
+              <h3 style="font-size: 1.35rem;">Instructions</h3>
+              <p class="text-muted">Break down preparation into clear, sequential steps.</p>
+            </div>
+            <button type="button" id="btn-add-step" class="btn btn-glass btn-sm">
+              + Add Step
+            </button>
+          </div>
+
+          <div id="steps-container" class="dynamic-list-container">
+            <!-- Dynamic Rows -->
+          </div>
+        </div>
+
+        <!-- Submit Toolbar -->
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; align-items: center;">
+          <a href="my-recipes.html" class="btn btn-glass">Cancel</a>
+          <button type="submit" id="btn-submit-form" class="btn btn-primary btn-lg">
+            Publish Recipe
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 <strong>Sunlit Pantry</strong> • Warm light through glass jars on a kitchen shelf.</p>
+  </footer>
+
+  <script type="module" src="js/recipe-form.js"></script>
+</body>
+</html>
